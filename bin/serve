@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Launch the Mosaic-recommended Python duckdb-server (port 3000) and the
+# Vite/Mosaic dashboard together. The server runs from the repo root so the
+# client's `ATTACH 'build/affidavit.duckdb'` resolves to a relative path.
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+DB="build/affidavit.duckdb"
+[ -f "$DB" ] || { echo "No $DB — run 'make build' first." >&2; exit 1; }
+
+echo "Starting duckdb-server on :3000 (db: $DB) ..."
+uvx duckdb-server "$DB" &
+SERVER_PID=$!
+trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+
+# Give the server a moment to bind its port.
+sleep 2
+
+echo "Starting Vite dev server ..."
+cd web
+[ -d node_modules ] || npm install
+npm run dev

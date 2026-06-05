@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>affidavit — scrape dashboard</title>
+    <link rel="icon" href="data:," />
+
+    <style>
+      :root { font-family: system-ui, sans-serif; color: #1a1a1a; }
+      body { margin: 0; padding: 1.25rem 1.5rem; background: #fafafa; }
+      header { margin-bottom: 1rem; }
+      header h1 { font-size: 1.25rem; margin: 0; }
+      header p { margin: 0.25rem 0 0; color: #666; font-size: 0.85rem; }
+      #status { color: #666; font-size: 0.85rem; }
+      /* Floating, draggable tool palette */
+      #toolbar {
+        position: fixed; top: 64px; right: 20px; z-index: 50; width: 210px;
+        background: #fff; border: 1px solid #d0d7de; border-radius: 8px;
+        box-shadow: 0 3px 14px rgba(0, 0, 0, 0.14);
+        display: flex; flex-direction: column; gap: 6px; padding: 6px;
+      }
+      #toolbar .pal-handle {
+        cursor: grab; user-select: none; text-align: center; color: #97a3b0;
+        font-size: 0.68rem; letter-spacing: 1px; padding: 1px 0 3px;
+        border-bottom: 1px solid #eef0f2;
+      }
+      #toolbar .pal-handle:active { cursor: grabbing; }
+      #toolbar .pal-tools { display: flex; gap: 5px; justify-content: center; }
+      #toolbar .pal-tools button {
+        width: 36px; height: 30px; display: flex; align-items: center; justify-content: center;
+        padding: 0; cursor: pointer; color: #444;
+        background: #fff; border: 1px solid #ccc; border-radius: 6px;
+      }
+      #toolbar .pal-tools button:hover { background: #eef3f8; }
+      #toolbar .pal-tools button.active { background: #4682b4; border-color: #4682b4; color: #fff; }
+      #toolbar .pal-chips { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+      #toolbar .pal-empty { color: #aab; font-size: 0.72rem; }
+      #toolbar .chip {
+        display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; color: #234;
+        background: #eef3f8; border: 1px solid #cfdbe8; border-radius: 11px; padding: 1px 4px 1px 7px;
+      }
+      #toolbar .chip .x { cursor: pointer; color: #8693a0; font-weight: 700; }
+      #toolbar .chip .x:hover { color: #c0392b; }
+      #toolbar .pal-clear {
+        font-size: 0.7rem; color: #6b7785; background: none; border: none;
+        cursor: pointer; text-decoration: underline; padding: 0 2px;
+      }
+      #grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(700px, 1fr));
+        gap: 1rem;
+      }
+      .card {
+        background: #fff; border: 1px solid #e3e3e3; border-radius: 8px;
+        padding: 0.75rem 0.9rem;
+      }
+      .card h2 { font-size: 0.9rem; margin: 0 0 0.5rem; font-weight: 600; }
+      .card.wide { grid-column: 1 / -1; overflow-x: auto; }
+      .card .subhint { color: #888; font-size: 0.78rem; margin: -0.2rem 0 0.5rem; }
+      /* DataTables-ish styling for the Mosaic detail table */
+      .card [id^="table-"] { border: 1px solid #e3e3e3; border-radius: 6px; }
+      .card table { border-collapse: collapse; width: 100%; font-size: 0.82rem; }
+      .card thead th {
+        position: sticky; top: 0; z-index: 1; background: #f3f5f7;
+        text-align: left; font-weight: 600; color: #333;
+        padding: 7px 12px; border-bottom: 1px solid #d0d7de; white-space: nowrap;
+      }
+      .card tbody td {
+        padding: 5px 12px; border-bottom: 1px solid #eef0f2;
+        white-space: nowrap; color: #222;
+      }
+      .card tbody tr:nth-child(even) { background: #f7f9fb; }
+      .card tbody tr:hover { background: #eaf1f8; }
+      .card tbody tr:last-child td { border-bottom: none; }
+      .card .controls { display: flex; align-items: center; gap: 0.6rem; }
+      .card .controls input[type="range"] { width: 240px; }
+      .card .controls .val { font-variant-numeric: tabular-nums; min-width: 3ch; color: #333; }
+      .card .note { color: #888; font-size: 0.85rem; padding: 2rem 0; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>affidavit</h1>
+      <p>Scrape evaluation dashboard — brush any docket-level chart to cross-filter the rest.</p>
+      <div id="status">connecting…</div>
+      <div id="toolbar"></div>
+    </header>
+    <div id="grid"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
